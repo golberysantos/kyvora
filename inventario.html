@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kyvora - Inventário de Ativos</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark kyvora-navbar shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="page1.html">KYVORA</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="page1.html">Menu Gestor</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="usuario.html">Usuários</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="inventario.html">Inventário</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+
+    <div class="text-center mb-4">
+      <h1 class="page-title fw-bold">Inventário de Ativos</h1>
+      <p class="page-subtitle">Monitoramento preventivo, telemetria, capacidade técnica e manutenções</p>
+    </div>
+
+    <!-- KPIs centralizados -->
+    <div class="row justify-content-center g-3 mb-4 kpi-row">
+      <div class="col-12 col-sm-6 col-md-3 kpi-col">
+        <div class="kyvora-card p-3 text-center h-100">
+          <span class="kpi-label d-block mb-1">Total de Patrimônios</span>
+          <span class="kpi-value fw-bold" id="kpiTotal">0</span>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-md-3 kpi-col">
+        <div class="kyvora-card p-3 text-center h-100">
+          <span class="kpi-label d-block mb-1">Atendem Design Gráfico</span>
+          <span class="kpi-value fw-bold text-primary" id="kpiDesign">0</span>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-md-3 kpi-col">
+        <div class="kyvora-card p-3 text-center h-100">
+          <span class="kpi-label d-block mb-1">Atendem Dev. Software</span>
+          <span class="kpi-value fw-bold text-success" id="kpiDev">0</span>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-md-3 kpi-col">
+        <div class="kyvora-card p-3 text-center h-100">
+          <span class="kpi-label d-block mb-1">Alertas / Manutenção</span>
+          <span class="kpi-value fw-bold text-danger" id="kpiAlerta">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controle, Ações e Filtros -->
+    <div class="kyvora-card p-4 mb-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <h2 class="section-title fw-bold mb-0">Controle e Ações do Inventário</h2>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" id="btnSimularTelemetria" class="btn btn-sm kyvora-btn-accent fw-bold">
+            Simular Telemetria
+          </button>
+          <button type="button" id="btnExportar" class="btn btn-sm kyvora-btn-outline">
+            Imprimir / Exportar
+          </button>
+          <button type="button" class="btn btn-sm kyvora-btn fw-bold" data-bs-toggle="modal" data-bs-target="#modalNovoAtivo">
+            + Novo Patrimônio
+          </button>
+        </div>
+      </div>
+
+      <div class="row g-2 align-items-center">
+        <div class="col-md-4">
+          <input type="text" id="inputBusca" class="form-control kyvora-input" placeholder="Buscar por código, hardware ou sala...">
+        </div>
+        <div class="col-md-3">
+          <select id="selectPerfil" class="form-select kyvora-input">
+            <option value="todos">Todos os perfis técnicos</option>
+            <option value="Design Gráfico">Atende Design Gráfico</option>
+            <option value="Desenvolvimento">Atende Dev. de Software</option>
+            <option value="Uso Básico">Uso Básico / Administrativo</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <select id="selectStatus" class="form-select kyvora-input">
+            <option value="todos">Todos os status</option>
+            <option value="Operante">Operante</option>
+            <option value="Manutenção">Manutenção</option>
+            <option value="Não Operante">Não Operante</option>
+          </select>
+        </div>
+        <div class="col-md-2 d-grid">
+          <button type="button" id="btnLimparFiltros" class="btn kyvora-btn-outline">
+            Limpar Filtros
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabela de Ativos -->
+    <div class="kyvora-card p-4">
+      <h2 class="section-title fw-bold mb-3">Lista de Patrimônios e Telemetria</h2>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle kyvora-table mb-0">
+          <thead>
+            <tr>
+              <th>Patrimônio</th>
+              <th>Hardware & Software</th>
+              <th>Localização</th>
+              <th>Capacidade (Perfil)</th>
+              <th>Telemetria Atual</th>
+              <th>Status</th>
+              <th class="text-center">Ferramentas</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaInventario"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Modal 1: Novo Patrimônio -->
+  <div class="modal fade" id="modalNovoAtivo" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content kyvora-modal">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Cadastrar Novo Patrimônio</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <form id="formNovoAtivo">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label fw-bold">Código do Patrimônio</label>
+              <input type="text" id="novoCodigo" class="form-control kyvora-input" placeholder="Ex: PAT-005" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Especificação de Hardware</label>
+              <input type="text" id="novoHardware" class="form-control kyvora-input" placeholder="Ex: Ryzen 5 5600, 16GB RAM, RTX 3060, SSD 512GB" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Softwares Principais Instalados</label>
+              <input type="text" id="novoSoftware" class="form-control kyvora-input" placeholder="Ex: Windows 11, VS Code, Docker, Photoshop" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Localização (Sala / Laboratório)</label>
+              <input type="text" id="novaLocalizacao" class="form-control kyvora-input" placeholder="Ex: Lab. Informática 03" required>
+            </div>
+            <div class="row g-2">
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Perfil Técnico Atendido</label>
+                <select id="novoPerfil" class="form-select kyvora-input" required>
+                  <option value="Design Gráfico">Design Gráfico</option>
+                  <option value="Desenvolvimento">Desenvolvimento</option>
+                  <option value="Uso Básico">Uso Básico</option>
+                </select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Status Operacional</label>
+                <select id="novoStatus" class="form-select kyvora-input" required>
+                  <option value="Operante">Operante</option>
+                  <option value="Manutenção">Manutenção</option>
+                  <option value="Não Operante">Não Operante</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn kyvora-btn">Salvar no Inventário</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Diagnóstico IA e Capacidade -->
+  <div class="modal fade" id="modalDiagnosticoIA" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content kyvora-modal">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="iaTitulo">Diagnóstico Preventivo (IA Kyvora)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body" id="iaCorpo"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn kyvora-btn" data-bs-dismiss="modal">Concluir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Manutenções -->
+  <div class="modal fade" id="modalManutencao" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content kyvora-modal">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="manutencaoTitulo">Histórico de Manutenções</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <h6 class="fw-bold mb-2" style="color: var(--text-heading);">Manutenções Realizadas</h6>
+          <div id="listaManutencoes" class="mb-4"></div>
+
+          <hr>
+
+          <h6 class="fw-bold mb-3" style="color: var(--text-heading);">Registrar Nova Manutenção</h6>
+          <form id="formNovaManutencao">
+            <input type="hidden" id="manutencaoCodigoAtivo">
+            <div class="row g-2 mb-3">
+              <div class="col-md-4">
+                <label class="form-label fw-bold small">Tipo de Manutenção</label>
+                <select id="tipoManutencao" class="form-select kyvora-input" required>
+                  <option value="Preventiva">Preventiva</option>
+                  <option value="Corretiva">Corretiva</option>
+                  <option value="Upgrade">Upgrade de Hardware</option>
+                </select>
+              </div>
+              <div class="col-md-8">
+                <label class="form-label fw-bold small">Descrição do Serviço / Peça</label>
+                <input type="text" id="descManutencao" class="form-control kyvora-input" placeholder="Ex: Troca de pasta térmica e limpeza interna" required>
+              </div>
+            </div>
+            <div class="d-flex justify-content-end">
+              <button type="submit" class="btn kyvora-btn">Registrar Manutenção</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

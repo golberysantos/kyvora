@@ -1,488 +1,295 @@
-/* ==========================================================================
-   KYVORA — Identidade Visual & Variáveis CSS (:root)
-   Compatível com Bootstrap v5.0.2
-   ========================================================================== */
-
-   :root {
-    --bg-deep: #060d1f;
-    --bg-surface: #0b1630;
-    --bg-card: rgba(13, 25, 54, 0.78);
-    --bg-card-hover: rgba(18, 34, 72, 0.92);
-    --border-subtle: rgba(110, 152, 235, 0.16);
-    --border-accent: rgba(56, 189, 248, 0.42);
-    --text-primary: #f1f5fb;
-    --text-secondary: #9fb0cf;
-    --text-muted: #6f83a8;
-    --accent-primary: #3b82f6;
-    --accent-cyan: #38bdf8;
-    --status-ok: #10b981;
-    --status-warn: #f59e0b;
-    --status-danger: #ef4444;
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-  }
+:root {
+    /* Cores Principais */
+    --bg-primary: #1B2A3E;
+    --brand-primary: #22364E;
+    --brand-hover: #162436;
+    --accent-link: #1D63B8;
   
-  /* Base & Fundo Azul Escuro Minimalista */
-  html {
-    scroll-behavior: smooth;
+    /* Superfícies e Bordas */
+    --surface-card: #FFFFFF;
+    --border-input: #D9D9D9;
+    --border-focus: #1D63B8;
+  
+    /* Tipografia */
+    --text-heading: #22364E;
+    --text-label: #333333;
+    --text-placeholder: #8C8C8C;
+    --text-on-dark: #FFFFFF;
+  
+    /* Sombras */
+    --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.25);
   }
   
   body {
-    background-color: var(--bg-deep);
-    color: var(--text-primary);
-    font-family: var(--font-sans);
-    line-height: 1.6;
-    position: relative;
-    overflow-x: hidden;
+    background-color: var(--bg-primary);
+    color: var(--text-on-dark);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     min-height: 100vh;
   }
   
-  .kyvora-bg-grid {
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(to right, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
-    background-size: 48px 48px;
-    pointer-events: none;
-    z-index: -2;
+  .container {
+    max-width: 1140px;
+    margin-left: auto;
+    margin-right: auto;
   }
   
-  .kyvora-bg-glow {
-    position: fixed;
-    top: -180px;
-    left: 15%;
-    width: 680px;
-    height: 460px;
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.16) 0%, rgba(6, 13, 31, 0) 70%);
-    pointer-events: none;
-    z-index: -1;
+  /* Barra de navegação em branco com texto escuro */
+  .kyvora-navbar,
+  nav.navbar {
+    background-color: #FFFFFF !important;
+    border-bottom: 1px solid #D9D9D9 !important;
   }
   
-  /* Utilitários de Cor e Tipografia */
-  .text-cyan {
-    color: var(--accent-cyan) !important;
-  }
-  
-  .text-ok {
-    color: var(--status-ok) !important;
-  }
-  
-  .text-warn {
-    color: var(--status-warn) !important;
-  }
-  
-  .text-danger-kyvora {
-    color: var(--status-danger) !important;
-  }
-  
-  .text-muted-kyvora {
-    color: var(--text-secondary) !important;
-  }
-  
-  .text-light-kyvora {
-    color: var(--text-primary) !important;
-  }
-  
-  .border-kyvora {
-    border-color: var(--border-subtle) !important;
-  }
-  
-  .mono-tag {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    color: var(--accent-cyan);
-    text-transform: uppercase;
-  }
-  
-  .mono-value {
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-  }
-  
-  /* Barra Superior & Botão Entrar no Canto Superior Esquerdo */
-  .kyvora-navbar {
-    background-color: rgba(6, 13, 31, 0.86);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-subtle);
-  }
-  
-  .btn-kyvora-login {
-    background-color: rgba(59, 130, 246, 0.14);
-    border: 1px solid var(--border-accent);
-    color: var(--text-primary);
-    font-weight: 500;
-    font-size: 0.875rem;
-    padding: 0.45rem 1.05rem;
-    border-radius: 8px;
-    display: inline-flex;
-    align-items: center;
-    transition: all 0.2s ease;
-  }
-  
-  .btn-kyvora-login:hover,
-  .btn-kyvora-login:focus {
-    background-color: var(--accent-primary);
-    border-color: var(--accent-primary);
-    color: #ffffff;
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.35);
-  }
-  
-  .login-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background-color: var(--accent-cyan);
-    display: inline-block;
-  }
-  
-  .kyvora-brand .brand-mark {
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
-    background: linear-gradient(135deg, var(--accent-primary), var(--accent-cyan));
-    color: #060d1f;
-    font-weight: 700;
-    font-size: 0.9rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  
-  .kyvora-brand .brand-text {
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    font-size: 0.95rem;
-    color: var(--text-primary);
-  }
-  
-  .nav-link-kyvora {
-    color: var(--text-secondary);
+  .kyvora-navbar .navbar-brand,
+  .kyvora-navbar .nav-link,
+  nav.navbar a {
+    color: #22364E !important;
     text-decoration: none;
-    font-size: 0.875rem;
-    font-weight: 500;
-    transition: color 0.2s ease;
   }
   
-  .nav-link-kyvora:hover {
-    color: var(--accent-cyan);
+  .kyvora-navbar .nav-link:hover,
+  nav.navbar a:hover {
+    color: #1D63B8 !important;
   }
   
-  .kyvora-status-pill {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--status-ok);
-    background-color: rgba(16, 185, 129, 0.1);
-    border: 1px solid rgba(16, 185, 129, 0.28);
-    padding: 0.25rem 0.65rem;
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
+  .kyvora-navbar ul,
+  nav.navbar ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
   }
   
-  .pulse-indicator {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: var(--status-ok);
-    box-shadow: 0 0 8px var(--status-ok);
+  /* Títulos e textos fora das caixinhas brancas em branco */
+  .page-title {
+    color: var(--text-on-dark) !important;
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
   }
   
-  /* Hero Section */
-  .kyvora-eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    color: var(--accent-cyan);
+  .page-subtitle {
+    color: var(--text-on-dark) !important;
+    font-size: 0.95rem;
   }
   
-  .kyvora-title {
-    font-size: clamp(1.85rem, 3.4vw, 2.75rem);
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    color: var(--text-primary);
+  label,
+  .form-label,
+  .modal-title,
+  .modal-header h5,
+  .modal-header h6,
+  #modalManutencao h6,
+  #modalDiagnosticoIA h6 {
+    color: var(--text-on-dark) !important;
   }
   
-  .kyvora-subtitle {
-    color: var(--text-secondary);
-    font-size: 1.02rem;
-    max-width: 560px;
-  }
-  
-  .metric-mini-value {
-    font-family: var(--font-mono);
-    font-size: 1.35rem;
-    font-weight: 600;
-  }
-  
-  .metric-mini-label {
-    font-size: 0.78rem;
-    color: var(--text-muted);
-  }
-  
-  /* Botões do Sistema */
-  .btn-kyvora-primary {
-    background-color: var(--accent-primary);
-    border: 1px solid var(--accent-primary);
-    color: #ffffff;
-    font-weight: 500;
-    font-size: 0.9rem;
-    padding: 0.6rem 1.25rem;
-    border-radius: 8px;
-    transition: all 0.2s ease;
-  }
-  
-  .btn-kyvora-primary:hover {
-    background-color: #2563eb;
-    border-color: #2563eb;
-    color: #ffffff;
-  }
-  
-  .btn-kyvora-ghost {
-    background-color: transparent;
-    border: 1px solid var(--border-subtle);
-    color: var(--text-primary);
-    font-weight: 500;
-    font-size: 0.9rem;
-    padding: 0.6rem 1.25rem;
-    border-radius: 8px;
-    transition: all 0.2s ease;
-  }
-  
-  .btn-kyvora-ghost:hover {
-    border-color: var(--accent-cyan);
-    color: var(--accent-cyan);
-    background-color: rgba(56, 189, 248, 0.06);
-  }
-  
-  .btn-xs-kyvora {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--accent-cyan);
-    border: 1px solid var(--border-accent);
-    background-color: rgba(56, 189, 248, 0.08);
-    padding: 0.2rem 0.6rem;
-    border-radius: 6px;
-  }
-  
-  .btn-xs-kyvora:hover {
-    background-color: var(--accent-cyan);
-    color: var(--bg-deep);
-  }
-  
-  .btn-kyvora-filter {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-secondary);
-    font-size: 0.82rem;
-    padding: 0.35rem 0.85rem;
-  }
-  
-  .btn-kyvora-filter:hover,
-  .btn-kyvora-filter.active {
-    background-color: rgba(59, 130, 246, 0.2);
-    border-color: var(--accent-cyan);
-    color: var(--text-primary);
-  }
-  
-  /* Cards e Contêineres */
-  .kyvora-card {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    backdrop-filter: blur(10px);
-    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-  }
-  
-  .kyvora-card:hover {
-    background-color: var(--bg-card-hover);
-    border-color: rgba(110, 152, 235, 0.3);
-  }
-  
-  .border-left-danger {
-    border-left: 3px solid var(--status-danger);
-  }
-  
-  .border-left-cyan {
-    border-left: 3px solid var(--accent-cyan);
-  }
-  
-  /* Telemetria e Barras de Progresso */
-  .kyvora-progress {
-    height: 7px;
-    background-color: rgba(6, 13, 31, 0.85);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  
-  .bg-ok-kyvora {
-    background-color: var(--status-ok) !important;
-  }
-  
-  .bg-warn-kyvora {
-    background-color: var(--status-warn) !important;
-  }
-  
-  .bg-cyan-kyvora {
-    background-color: var(--accent-cyan) !important;
-  }
-  
-  .kyvora-ai-box {
-    background-color: rgba(6, 13, 31, 0.72);
-    border: 1px solid var(--border-accent);
-    border-radius: var(--radius-md);
-  }
-  
-  .ai-label {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.06em;
-    color: var(--accent-cyan);
-  }
-  
-  /* Badges Semânticos (Sem classes text-bg-* do BS 5.2+) */
-  .badge-kyvora {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    padding: 0.25rem 0.6rem;
-    border-radius: 6px;
-  }
-  
-  .badge-ok {
-    background-color: rgba(16, 185, 129, 0.14);
-    color: var(--status-ok);
-    border: 1px solid rgba(16, 185, 129, 0.32);
-  }
-  
-  .badge-warn {
-    background-color: rgba(245, 158, 11, 0.14);
-    color: var(--status-warn);
-    border: 1px solid rgba(245, 158, 11, 0.32);
-  }
-  
-  .badge-danger {
-    background-color: rgba(239, 68, 68, 0.14);
-    color: var(--status-danger);
-    border: 1px solid rgba(239, 68, 68, 0.32);
-  }
-  
-  /* Listas e Especificações */
-  .kyvora-list {
-    padding-left: 1.15rem;
-    color: var(--text-secondary);
-    font-size: 0.92rem;
-  }
-  
-  .kyvora-list li {
-    margin-bottom: 0.6rem;
-  }
-  
-  .kyvora-spec-box {
-    background-color: rgba(6, 13, 31, 0.55);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-  }
-  
-  .kyvora-mini-specs {
-    padding-left: 1.1rem;
-    font-size: 0.82rem;
-    color: var(--text-secondary);
-  }
-  
-  .kyvora-mini-specs li {
-    margin-bottom: 0.3rem;
-  }
-  
-  /* Círculos de Status */
-  .status-circle {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
+  /* Centralização e disposição dos cards de ativos/KPIs */
+  .kpi-row {
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
   }
   
-  .status-bg-ok {
-    background-color: rgba(16, 185, 129, 0.14);
-    color: var(--status-ok);
-    border: 1px solid rgba(16, 185, 129, 0.3);
+  .kpi-col {
+    flex: 1 1 220px;
+    max-width: 270px;
   }
   
-  .status-bg-danger {
-    background-color: rgba(239, 68, 68, 0.14);
-    color: var(--status-danger);
-    border: 1px solid rgba(239, 68, 68, 0.3);
+  .kyvora-card {
+    background-color: var(--surface-card);
+    color: var(--text-label);
+    border-radius: 10px;
+    box-shadow: var(--shadow-card);
+    border: none;
+    width: 100%;
+    text-align: center;
   }
   
-  .status-bg-cyan {
-    background-color: rgba(56, 189, 248, 0.14);
-    color: var(--accent-cyan);
-    border: 1px solid rgba(56, 189, 248, 0.3);
+  .section-title {
+    color: var(--text-heading);
+    font-size: 1.15rem;
   }
   
-  /* Tabela de Patrimônios */
+  .kpi-label {
+    color: var(--text-label);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  
+  .kpi-value {
+    color: var(--text-heading);
+    font-size: 1.75rem;
+  }
+  
+  /* Centralização da área de formulário / modal */
+  .modal-dialog,
+  #formNovoAtivo,
+  #modalNovoAtivo .modal-body,
+  #modalDiagnosticoIA .modal-body,
+  #modalManutencao .modal-body {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  /* Inputs e Selects (caixinhas brancas com texto escuro) */
+  .kyvora-input,
+  .form-control,
+  .form-select {
+    background-color: var(--surface-card);
+    color: var(--text-label);
+    border: 1px solid var(--border-input);
+    border-radius: 6px;
+    font-size: 0.9rem;
+  }
+  
+  .kyvora-input::placeholder,
+  .form-control::placeholder {
+    color: var(--text-placeholder);
+  }
+  
+  .kyvora-input:focus,
+  .form-control:focus,
+  .form-select:focus {
+    background-color: var(--surface-card);
+    color: var(--text-label);
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 0.2rem rgba(29, 99, 184, 0.2);
+  }
+  
+  /* Botões */
+  .kyvora-btn {
+    background-color: var(--brand-primary);
+    color: var(--text-on-dark);
+    border: none;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+  }
+  
+  .kyvora-btn:hover {
+    background-color: var(--brand-hover);
+    color: var(--text-on-dark);
+  }
+  
+  .kyvora-btn-accent {
+    background-color: var(--accent-link);
+    color: var(--text-on-dark);
+    border: none;
+    border-radius: 6px;
+    transition: opacity 0.2s ease;
+  }
+  
+  .kyvora-btn-accent:hover {
+    opacity: 0.9;
+    color: var(--text-on-dark);
+  }
+  
+  .kyvora-btn-outline {
+    border: 1px solid var(--brand-primary);
+    color: var(--brand-primary);
+    background-color: transparent;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  
+  .kyvora-btn-outline:hover {
+    background-color: var(--brand-primary);
+    color: var(--text-on-dark);
+  }
+  
+  /* Tabela */
   .kyvora-table {
-    color: var(--text-secondary);
-    font-size: 0.88rem;
+    color: var(--text-label);
+  }
+  
+  .kyvora-table thead {
+    background-color: var(--brand-primary);
+    color: var(--text-on-dark);
   }
   
   .kyvora-table thead th {
-    border-bottom: 1px solid var(--border-subtle);
-    color: var(--text-muted);
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding-bottom: 0.85rem;
+    border: none;
+    font-weight: 600;
+    font-size: 0.86rem;
+    padding: 0.75rem;
+  }
+  
+  .kyvora-table thead th:first-child {
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+  }
+  
+  .kyvora-table thead th:last-child {
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
   }
   
   .kyvora-table tbody td {
-    border-bottom: 1px solid rgba(110, 152, 235, 0.08);
-    padding: 0.9rem 0.5rem;
+    font-size: 0.88rem;
+    padding: 0.85rem 0.75rem;
+    border-bottom: 1px solid #EEEEEE;
   }
   
-  /* Formulários e Modal */
-  .kyvora-select,
-  .kyvora-input {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-primary);
-    font-size: 0.86rem;
+  /* Badges de Status */
+  .badge-operante {
+    background-color: #D1E7DD;
+    color: #0F5132;
+    padding: 0.35em 0.75em;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.76rem;
+    display: inline-block;
   }
   
-  .kyvora-select:focus,
-  .kyvora-input:focus {
-    background-color: var(--bg-surface);
-    border-color: var(--accent-cyan);
-    color: var(--text-primary);
-    box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.15);
+  .badge-manutencao {
+    background-color: #FFF3CD;
+    color: #664D03;
+    padding: 0.35em 0.75em;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.76rem;
+    display: inline-block;
   }
   
+  .badge-inoperante {
+    background-color: #F8D7DA;
+    color: #842029;
+    padding: 0.35em 0.75em;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.76rem;
+    display: inline-block;
+  }
+  
+  /* Caixas de Informação nos Modais */
+  .ia-box {
+    background-color: #F4F7FA;
+    color: var(--text-label);
+    border-left: 4px solid var(--accent-link);
+    padding: 1rem;
+    border-radius: 6px;
+  }
+  
+  .manutencao-item {
+    border: 1px solid var(--border-input);
+    color: var(--text-label);
+    border-radius: 6px;
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 0.5rem;
+    background-color: #FAFAFA;
+  }
+  
+  /* Modal */
   .kyvora-modal {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-accent);
-    border-radius: var(--radius-lg);
+    background-color: var(--bg-primary);
+    color: var(--text-on-dark);
   }
   
-  .kyvora-alert {
-    background-color: rgba(56, 189, 248, 0.12);
-    border: 1px solid var(--border-accent);
-    color: var(--text-primary);
+  .kyvora-modal .modal-header {
+    background-color: var(--brand-primary);
+    color: var(--text-on-dark);
   }
   
-  /* Rodapé */
-  .kyvora-footer {
-    border-top: 1px solid var(--border-subtle);
-    background-color: rgba(6, 13, 31, 0.9);
+  .kyvora-modal .btn-close {
+    filter: invert(1);
   }
