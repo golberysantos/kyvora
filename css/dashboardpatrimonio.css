@@ -1,0 +1,71 @@
+:root {
+  /* Cores Principais */
+  --bg-primary: #1B2A3E;
+  --brand-primary: #22364E;
+  --brand-hover: #162436;
+  --accent-link: #1D63B8;
+
+  /* Superfícies e Bordas */
+  --surface-card: #FFFFFF;
+  --border-input: #D9D9D9;
+  --border-focus: #1D63B8;
+
+  /* Tipografia */
+  --text-heading: #22364E;
+  --text-label: #333333;
+  --text-placeholder: #8C8C8C;
+  --text-on-dark: #FFFFFF;
+
+  /* Sombras */
+  --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.25);
+
+  /* Status (derivados da paleta, usados só nos indicadores) */
+  --status-ok: #2E9E6B;
+  --status-off: #C8453B;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-label);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.vt-navbar { background: var(--brand-primary); border-bottom: 1px solid var(--brand-hover); }
+.vt-brand { color: var(--text-on-dark); font-weight: 700; letter-spacing: .3px; }
+.vt-nav-info { color: rgba(255, 255, 255, .7); font-size: .875rem; }
+
+.vt-title { color: var(--text-on-dark); font-size: 1.75rem; font-weight: 700; margin: 0; }
+.vt-subtitle { color: rgba(255, 255, 255, .7); }
+.vt-filter-label { color: var(--text-on-dark); font-size: .9rem; }
+
+.vt-input {
+  min-width: 180px;
+  border: 1px solid var(--border-input);
+  color: var(--text-label);
+}
+.vt-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 .2rem rgba(29, 99, 184, .3);
+}
+
+.vt-card {
+  background: var(--surface-card);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  padding: 1.25rem;
+  height: 100%;
+}
+.vt-card-title { color: var(--text-heading); font-size: 1.05rem; font-weight: 600; margin-bottom: 1rem; }
+
+.vt-card-kpi { display: flex; flex-direction: column; justify-content: space-between; border-left: 6px solid var(--brand-primary); }
+.vt-card-kpi.vt-ok { border-left-color: var(--status-ok); }
+.vt-card-kpi.vt-off { border-left-color: var(--status-off); }
+.vt-kpi-label { color: var(--text-label); font-size: .9rem; }
+.vt-kpi-value { color: var(--text-heading); font-size: 2.5rem; line-height: 1.1; margin-top: .5rem; }
+
+.vt-chart { position: relative; height: 280px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

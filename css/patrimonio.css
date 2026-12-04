@@ -1,0 +1,195 @@
+:root {
+    /* Cores Principais */
+    --bg-primary: #1B2A3E;
+    --brand-primary: #22364E;
+    --brand-hover: #162436;
+    --accent-link: #1D63B8;
+  
+    /* Superfícies e Bordas */
+    --surface-card: #FFFFFF;
+    --border-input: #D9D9D9;
+    --border-focus: #1D63B8;
+  
+    /* Tipografia */
+    --text-heading: #22364E;
+    --text-label: #333333;
+    --text-placeholder: #8C8C8C;
+    --text-on-dark: #FFFFFF;
+  
+    /* Sombras */
+    --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.25);
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-label);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+  }
+  
+  /* Navbar / Cabeçalho */
+  .vt-navbar {
+    background-color: var(--brand-primary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .vt-brand-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: var(--accent-link);
+    color: var(--text-on-dark);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+  }
+  
+  .vt-brand-title {
+    color: var(--text-on-dark);
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 0.3px;
+  }
+  
+  .vt-header-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+  }
+  
+  /* Card Principal */
+  .vt-card {
+    background-color: var(--surface-card);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+  }
+  
+  .vt-heading,
+  .vt-section-title {
+    color: var(--text-heading);
+    font-weight: 700;
+  }
+  
+  .vt-badge-status {
+    background-color: var(--brand-primary);
+    color: var(--text-on-dark);
+    font-weight: 600;
+    padding: 0.5rem 0.85rem;
+    border-radius: 6px;
+  }
+  
+  /* Labels, Inputs e Placeholders */
+  .vt-label {
+    color: var(--text-label);
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  
+  .vt-input {
+    border-color: var(--border-input);
+    color: var(--text-label);
+    border-radius: 8px;
+    padding: 0.55rem 0.75rem;
+  }
+  
+  .vt-input::placeholder {
+    color: var(--text-placeholder);
+    opacity: 1;
+  }
+  
+  .vt-input:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 0.2rem rgba(29, 99, 184, 0.2);
+  }
+  
+  /* Links */
+  a {
+    color: var(--accent-link);
+  }
+  
+  a:hover {
+    color: var(--brand-hover);
+  }
+  
+  /* Área de Pré-visualização de Imagem */
+  .vt-preview-box {
+    min-height: 220px;
+    border: 1.5px dashed var(--border-input);
+    border-radius: 8px;
+    background-color: #FAFAFA;
+  }
+  
+  .vt-preview-img {
+    max-width: 100%;
+    max-height: 190px;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+  
+  .vt-placeholder-text {
+    color: var(--text-placeholder);
+  }
+  
+  /* Botões */
+  .vt-btn-primary {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: var(--text-on-dark);
+    font-weight: 600;
+    padding: 0.6rem 1.25rem;
+    border-radius: 8px;
+  }
+  
+  .vt-btn-primary:hover,
+  .vt-btn-primary:focus {
+    background-color: var(--brand-hover);
+    border-color: var(--brand-hover);
+    color: var(--text-on-dark);
+  }
+  
+  .vt-btn-secondary {
+    border-radius: 8px;
+    padding: 0.6rem 1.15rem;
+    font-weight: 500;
+  }
+  
+  /* Espaçamento entre botões no Bootstrap 5.0.2 */
+  .vt-btn-secondary {
+    margin-right: 0.5rem;
+  }
+  
+  @media (max-width: 575.98px) {
+    .vt-btn-secondary {
+      margin-right: 0;
+      margin-bottom: 0.5rem;
+    }
+  }
+  
+  /* Resumo */
+  .vt-resumo-item {
+    border: 1px solid #EAEAEA;
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    background-color: #FAFBFD;
+    height: 100%;
+  }
+  
+  .vt-resumo-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-heading);
+    margin-bottom: 0.25rem;
+  }
+  
+  .vt-resumo-valor {
+    color: var(--text-label);
+    word-break: break-word;
+    white-space: pre-line;
+  }
