@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kyvora | Menu do Gestor</title>
+  <!-- Bootstrap 5.0.2 CSS -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <!-- CSS Externo do Projeto -->
+  <link rel="stylesheet" href="css/menugestor.css">
+</head>
+
+<body class="kyvora-body">
+
+  <!-- Barra de Navegação Superior -->
+  <nav class="navbar navbar-expand-lg navbar-dark kyvora-navbar shadow-sm">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center fw-bold" href="menugestor.html">
+        <svg class="me-2" width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1D63B8" />
+          <path d="M9 9V23M9 16L17 9M13 13L22 23" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <circle cx="23" cy="10" r="2.5" fill="#FFFFFF" />
+        </svg>
+        <span>KYVORA</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarGestor"
+        aria-controls="navbarGestor" aria-expanded="false" aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarGestor">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item me-lg-3">
+            <span class="navbar-text text-white-50 small">
+              Unidade Educacional: <strong class="text-white" id="unidadeAtual">Campus Central - Lab. TI</strong>
+            </span>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-white d-flex align-items-center" href="#" id="perfilDropdown"
+              role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <span class="kyvora-avatar me-2">GE</span>
+              <span>Gestor Educacional</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="perfilDropdown">
+              <li><a class="dropdown-item" href="perfil.html">Meu Perfil</a></li>
+              <li><a class="dropdown-item" href="configuracoes.html">Configurações da Unidade</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item text-danger" href="index.html" id="btnSair">Sair do Sistema</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Conteúdo Principal -->
+  <main class="container py-5">
+
+    <!-- Cabeçalho de Boas-Vindas e Resumo Rápido -->
+    <div class="row align-items-center mb-4">
+      <div class="col-lg-8 mb-3 mb-lg-0">
+        <h1 class="h3 fw-bold text-white mb-1">Painel do Gestor</h1>
+        <p class="text-white-50 mb-0">
+          Selecione um módulo abaixo para acompanhar a disponibilidade de patrimônios, histórico de manutenções e
+          adequação de hardware por perfil de curso.
+        </p>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        <span class="badge kyvora-badge-status px-3 py-2" id="ultimaAtualizacao">
+          Monitoramento Ativo • Sincronizado agora
+        </span>
+      </div>
+    </div>
+
+    <!-- Barra de Indicadores Rápidos da Unidade -->
+    <div class="row g-3 mb-5">
+      <div class="col-6 col-md-3">
+        <div class="kyvora-kpi-box p-3 rounded">
+          <span class="d-block small text-white-50">Total de Patrimônios</span>
+          <strong class="fs-4 text-white" id="kpiTotal">142</strong>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="kyvora-kpi-box p-3 rounded">
+          <span class="d-block small text-white-50">Computadores Operantes</span>
+          <strong class="fs-4 text-success" id="kpiOperantes">128</strong>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="kyvora-kpi-box p-3 rounded">
+          <span class="d-block small text-white-50">Não Operantes / Manutenção</span>
+          <strong class="fs-4 text-warning" id="kpiInoperantes">14</strong>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="kyvora-kpi-box p-3 rounded">
+          <span class="d-block small text-white-50">Alertas Preditivos (IA)</span>
+          <strong class="fs-4 text-info" id="kpiAlertas">05</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid de Pequenos Cards com Imagens SVG (Menu de Acesso) -->
+    <div class="row g-4" id="menuCardsContainer">
+
+      <!-- Card 1: Status dos Patrimônios -->
+      <div class="col-12 col-sm-6 col-lg-4">
+        <a href="patrimonios.html" class="kyvora-menu-card card h-100 text-decoration-none"
+          data-modulo="Patrimônios Operantes e Não Operantes">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex align-items-center mb-3">
+              <div class="kyvora-svg-wrapper me-3">
+                <!-- SVG: Monitoramento de Computadores / Status -->
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                  <polyline points="7 10 10 13 17 7"></polyline>
+                </svg>
+              </div>
+              <h2 class="h6 fw-bold mb-0 kyvora-card-title">Status dos Patrimônios</h2>
+            </div>
+            <p class="small kyvora-card-desc mb-3 flex-grow-1">
+              Visualize em tempo real quais computadores estão operantes, indisponíveis ou em manutenção nos
+              laboratórios e salas.
+            </p>
+            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+              <span class="small fw-bold kyvora-card-link">Acessar painel</span>
+              <span class="kyvora-arrow">&rarr;</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Card 2: Adequação por Perfil de Uso -->
+      <div class="col-12 col-sm-6 col-lg-4">
+        <a href="capacidade-perfis.html" class="kyvora-menu-card card h-100 text-decoration-none"
+          data-modulo="Capacidade e Perfis de Software">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex align-items-center mb-3">
+              <div class="kyvora-svg-wrapper me-3">
+                <!-- SVG: Desempenho / Perfis Técnicos (Design e Dev) -->
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <line x1="9" y1="1" x2="9" y2="4"></line>
+                  <line x1="15" y1="1" x2="15" y2="4"></line>
+                  <line x1="9" y1="20" x2="9" y2="23"></line>
+                  <line x1="15" y1="20" x2="15" y2="23"></line>
+                  <line x1="20" y1="9" x2="23" y2="9"></line>
+                  <line x1="20" y1="14" x2="23" y2="14"></line>
+                  <line x1="1" y1="9" x2="4" y2="9"></line>
+                  <line x1="1" y1="14" x2="4" y2="14"></line>
+                </svg>
+              </div>
+              <h2 class="h6 fw-bold mb-0 kyvora-card-title">Capacidade por Perfil</h2>
+            </div>
+            <p class="small kyvora-card-desc mb-3 flex-grow-1">
+              Consulte se as máquinas atendem aos requisitos de Design Gráfico, Desenvolvimento de Software ou uso
+              administrativo.
+            </p>
+            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+              <span class="small fw-bold kyvora-card-link">Verificar compatibilidade</span>
+              <span class="kyvora-arrow">&rarr;</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Card 3: Histórico de Manutenções -->
+      <div class="col-12 col-sm-6 col-lg-4">
+        <a href="manutencoes.html" class="kyvora-menu-card card h-100 text-decoration-none"
+          data-modulo="Acompanhamento de Manutenções">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex align-items-center mb-3">
+              <div class="kyvora-svg-wrapper me-3">
+                <!-- SVG: Manutenção Corretiva e Preventiva -->
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
+                  </path>
+                </svg>
+              </div>
+              <h2 class="h6 fw-bold mb-0 kyvora-card-title">Manutenções Realizadas</h2>
+            </div>
+            <p class="small kyvora-card-desc mb-3 flex-grow-1">
+              Acompanhe o histórico de intervenções preventivas e corretivas, peças substituídas e chamados concluídos
+              na unidade.
+            </p>
+            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+              <span class="small fw-bold kyvora-card-link">Ver histórico</span>
+              <span class="kyvora-arrow">&rarr;</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Card 4: Telemetria e Saúde de Hardware -->
+      <div class="col-12 col-sm-6 col-lg-4">
+        <a href="telemetria.html" class="kyvora-menu-card card h-100 text-decoration-none"
+          data-modulo="Telemetria de Hardware">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex align-items-center mb-3">
+              <div class="kyvora-svg-wrapper me-3">
+                <!-- SVG: Telemetria (CPU, Temperatura, Disco) -->
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+              </div>
+              <h2 class="h6 fw-bold mb-0 kyvora-card-title">Telemetria e Performance</h2>
+            </div>
+            <p class="small kyvora-card-desc mb-3 flex-grow-1">
+              Analise métricas consolidadas de temperatura, uso de CPU, memória RAM e saúde dos discos (SSD/HD) dos
+              ativos.
+            </p>
+            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+              <span class="small fw-bold kyvora-card-link">Explorar métricas</span>
+              <span class="kyvora-arrow">&rarr;</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Card 5: Diagnósticos Preditivos com IA -->
+      <div class="col-12 col-sm-6 col-lg-4">
+        <a href="diagnosticos-ia.html" class="kyvora-menu-card card h-100 text-decoration-none"
+          data-modulo="Diagnóstico Preditivo com IA">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex align-items-center mb-3">
+              <div class="kyvora-svg-wrapper me-3">
+                <!-- SVG: Inteligência Artificial Preditiva -->
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v1a3 3 0 0 1-3 3v2a4 4 0 0 1-8 0v-2a3 3 0 0 1-3-3v-1a3 3 0 0 1 3-3V6a4 4 0 0 1 4-4z">
+                  </path>
+                  <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                  <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                </svg>
+              </div>
+              <h2 class="h6 fw-bold mb-0 kyvora-card-title">Previsão de Falhas (IA)</h2>
+            </div>
+            <p class="small kyvora-card-desc mb-3 flex-grow-1">
+              Acesse planos de ação gerados por IA generativa para evitar paradas críticas e desgaste prematuro de
+              equipamentos.
+            </p>
+            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+              <span class="small fw-bold kyvora-card-link">Ver planos de ação</span>
+              <span class="kyvora-arrow">&rarr;</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Card 6: Relatórios Gerenciais -->
+      <div class="col-12 col-sm-6 col-lg-4">
+        <a href="relatorios.html" class="kyvora-menu-card card h-100 text-decoration-none"
+          data-modulo="Relatórios Gerenciais">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex align-items-center mb-3">
+              <div class="kyvora-svg-wrapper me-3">
+                <!-- SVG: Relatórios e Documentação -->
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+              </div>
+              <h2 class="h6 fw-bold mb-0 kyvora-card-title">Relatórios da Unidade</h2>
+            </div>
+            <p class="small kyvora-card-desc mb-3 flex-grow-1">
+              Exporte indicadores de disponibilidade, inventário técnico e planejamento de renovação do parque
+              tecnológico.
+            </p>
+            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+              <span class="small fw-bold kyvora-card-link">Gerar relatórios</span>
+              <span class="kyvora-arrow">&rarr;</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="kyvora-footer py-3 mt-auto">
+    <div class="container text-center">
+      <small class="text-white-50">
+        &copy; 2026 Kyvora &mdash; Plataforma de Gestão e Monitoramento Preventivo de Ativos de TI
+      </small>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.0.2 Bundle JS (com Popper) -->
+  <script src="js/menugestor.js"></script>
+  <!-- JS Externo do Projeto -->
+  <script src="js/menugestor.js"></script>
+</body>
+
+</html>
