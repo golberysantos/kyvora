@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual Tec — Cronograma</title>
+
+  <!-- Bootstrap 5.0.2 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+    crossorigin="anonymous"
+  />
+
+  <!-- CSS Externo do Projeto -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Barra Superior -->
+  <header class="vt-navbar py-3 shadow-sm">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-center justify-content-between">
+        <a href="#" class="vt-brand d-flex align-items-center text-decoration-none">
+          <span class="vt-brand-badge me-2">VT</span>
+          <span class="vt-brand-title">Visual Tec</span>
+        </a>
+        <span class="vt-header-subtitle small">Cronograma e Prioridades</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="container my-4 my-md-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-xl-10">
+        <!-- Card Principal: Adicionar Tarefa ao Cronograma -->
+        <div class="card vt-card border-0 mb-4">
+          <div class="card-body p-4 p-md-5">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center border-bottom pb-3 mb-4">
+              <div>
+                <h1 class="vt-heading h3 mb-1">Cronograma de Atividades</h1>
+                <p class="text-muted mb-0 small">
+                  Adicione tarefas, marque conclusões e mantenha as tarefas críticas ordenadas automaticamente no topo.
+                </p>
+              </div>
+              <div class="mt-2 mt-md-0">
+                <span class="badge vt-badge-status">Visual Tec</span>
+              </div>
+            </div>
+
+            <!-- Alertas -->
+            <div id="alertContainer" class="mb-3" role="alert" aria-live="polite"></div>
+
+            <!-- Formulário de Adição de Tarefa -->
+            <form id="cronogramaForm" novalidate>
+              <div class="row g-3">
+                <div class="col-12 col-md-5">
+                  <label for="tituloTarefa" class="form-label vt-label">Título da Tarefa *</label>
+                  <input
+                    type="text"
+                    class="form-control vt-input"
+                    id="tituloTarefa"
+                    name="tituloTarefa"
+                    placeholder="Ex.: Inspeção preventiva do servidor principal"
+                    required
+                  />
+                  <div class="invalid-feedback">Informe o título da tarefa.</div>
+                </div>
+
+                <div class="col-12 col-md-3">
+                  <label for="dataPrevista" class="form-label vt-label">Data Prevista *</label>
+                  <input
+                    type="date"
+                    class="form-control vt-input"
+                    id="dataPrevista"
+                    name="dataPrevista"
+                    required
+                  />
+                  <div class="invalid-feedback">Selecione a data prevista.</div>
+                </div>
+
+                <div class="col-12 col-md-2">
+                  <label for="prioridadeTarefa" class="form-label vt-label">Prioridade *</label>
+                  <select class="form-select vt-input" id="prioridadeTarefa" name="prioridadeTarefa" required>
+                    <option value="Critica">Crítica</option>
+                    <option value="Alta">Alta</option>
+                    <option value="Normal" selected>Normal</option>
+                    <option value="Baixa">Baixa</option>
+                  </select>
+                  <div class="invalid-feedback">Selecione a prioridade.</div>
+                </div>
+
+                <div class="col-12 col-md-2">
+                  <label for="responsavelTarefa" class="form-label vt-label">Responsável</label>
+                  <input
+                    type="text"
+                    class="form-control vt-input"
+                    id="responsavelTarefa"
+                    name="responsavelTarefa"
+                    placeholder="Ex.: Lucas"
+                  />
+                </div>
+
+                <div class="col-12">
+                  <label for="observacaoTarefa" class="form-label vt-label">Observações / Detalhes</label>
+                  <textarea
+                    class="form-control vt-input"
+                    id="observacaoTarefa"
+                    name="observacaoTarefa"
+                    rows="2"
+                    placeholder="Escopo, dependência ou observação da etapa..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="d-flex flex-column flex-sm-row justify-content-end align-items-sm-center mt-4 pt-3 border-top">
+                <button type="reset" id="btnLimparForm" class="btn btn-outline-secondary vt-btn-secondary">
+                  Limpar
+                </button>
+                <button type="submit" class="btn vt-btn-primary">
+                  Adicionar ao Cronograma
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Card Secundário: Lista Ordenada do Cronograma -->
+        <section class="card vt-card border-0">
+          <div class="card-body p-4 p-md-5">
+            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center mb-4">
+              <div>
+                <h2 class="vt-heading h4 mb-1">Atividades Programadas</h2>
+                <p class="text-muted small mb-0">
+                  Tarefas críticas pendentes aparecem automaticamente no topo da lista.
+                </p>
+              </div>
+
+              <!-- Contadores e Filtro -->
+              <div class="d-flex flex-wrap align-items-center mt-3 mt-lg-0">
+                <span class="vt-stat-pill me-2 mb-2 mb-sm-0">
+                  Total: <strong id="countTotal">0</strong>
+                </span>
+                <span class="vt-stat-pill vt-stat-critica me-2 mb-2 mb-sm-0">
+                  Críticas: <strong id="countCriticas">0</strong>
+                </span>
+                <span class="vt-stat-pill vt-stat-concluidas mb-2 mb-sm-0">
+                  Concluídas: <strong id="countConcluidas">0</strong>
+                </span>
+              </div>
+            </div>
+
+            <!-- Barra de Filtro e Ações Rápidas -->
+            <div class="row g-2 align-items-center mb-3">
+              <div class="col-12 col-md-6">
+                <div class="btn-group" role="group" aria-label="Filtro de tarefas">
+                  <button type="button" class="btn btn-sm vt-filter-btn active" data-filtro="todas">
+                    Todas
+                  </button>
+                  <button type="button" class="btn btn-sm vt-filter-btn" data-filtro="pendentes">
+                    Pendentes
+                  </button>
+                  <button type="button" class="btn btn-sm vt-filter-btn" data-filtro="criticas">
+                    Críticas
+                  </button>
+                  <button type="button" class="btn btn-sm vt-filter-btn" data-filtro="concluidas">
+                    Concluídas
+                  </button>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 text-md-end mt-2 mt-md-0">
+                <button type="button" id="btnLimparConcluidas" class="btn btn-sm btn-outline-secondary">
+                  Remover Concluídas
+                </button>
+              </div>
+            </div>
+
+            <!-- Contêiner das Tarefas -->
+            <div id="listaCronograma" class="vt-task-list"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bootstrap 5.0.2 JS Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- JS Externo do Projeto -->
+  <script src="js/script.js"></script>
+</body>
+</html>

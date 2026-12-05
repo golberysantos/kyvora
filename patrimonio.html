@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual Tec — Cadastro de Patrimônio</title>
+
+  <!-- Bootstrap 5.0.2 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+    crossorigin="anonymous"
+  />
+
+  <!-- CSS Externo do Projeto -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Barra Superior -->
+  <header class="vt-navbar py-3 shadow-sm">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-center justify-content-between">
+        <a href="#" class="vt-brand d-flex align-items-center text-decoration-none">
+          <span class="vt-brand-badge me-2">VT</span>
+          <span class="vt-brand-title">Visual Tec</span>
+        </a>
+        <span class="vt-header-subtitle small">Gestão de Patrimônio</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="container my-4 my-md-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-xl-10">
+        <div class="card vt-card border-0">
+          <div class="card-body p-4 p-md-5">
+            <!-- Cabeçalho da Tela -->
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center border-bottom pb-3 mb-4">
+              <div>
+                <h1 class="vt-heading h3 mb-1">Registro e Inspeção de Patrimônio</h1>
+                <p class="text-muted mb-0 small">
+                  Preencha a identificação do usuário, especificações, descrição, problemas e imagem do ativo.
+                </p>
+              </div>
+              <div class="mt-2 mt-md-0">
+                <span class="badge vt-badge-status">Visual Tec</span>
+              </div>
+            </div>
+
+            <!-- Alertas de Feedback -->
+            <div id="alertContainer" class="mb-3" role="alert" aria-live="polite"></div>
+
+            <form id="patrimonioForm" novalidate>
+              <!-- Seção 1: Identificação do Usuário -->
+              <section class="mb-4">
+                <h2 class="vt-section-title h5 mb-3">1. Identificação do Usuário</h2>
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <label for="usuarioNome" class="form-label vt-label">Nome do Responsável *</label>
+                    <input
+                      type="text"
+                      class="form-control vt-input"
+                      id="usuarioNome"
+                      name="usuarioNome"
+                      placeholder="Ex.: Mariana Silva"
+                      required
+                    />
+                    <div class="invalid-feedback">Informe o nome do responsável.</div>
+                  </div>
+
+                  <div class="col-12 col-md-3">
+                    <label for="usuarioMatricula" class="form-label vt-label">Matrícula / ID *</label>
+                    <input
+                      type="text"
+                      class="form-control vt-input"
+                      id="usuarioMatricula"
+                      name="usuarioMatricula"
+                      placeholder="Ex.: VT-1042"
+                      required
+                    />
+                    <div class="invalid-feedback">Informe a matrícula ou ID.</div>
+                  </div>
+
+                  <div class="col-12 col-md-3">
+                    <label for="usuarioSetor" class="form-label vt-label">Setor / Unidade *</label>
+                    <input
+                      type="text"
+                      class="form-control vt-input"
+                      id="usuarioSetor"
+                      name="usuarioSetor"
+                      placeholder="Ex.: Manutenção"
+                      required
+                    />
+                    <div class="invalid-feedback">Informe o setor.</div>
+                  </div>
+                </div>
+              </section>
+
+              <hr class="my-4" />
+
+              <!-- Seção 2: Especificação e Descrição do Patrimônio -->
+              <section class="mb-4">
+                <h2 class="vt-section-title h5 mb-3">2. Especificação e Descrição do Patrimônio</h2>
+                <div class="row g-3">
+                  <div class="col-12 col-md-4">
+                    <label for="codigoPatrimonio" class="form-label vt-label">Código do Patrimônio *</label>
+                    <input
+                      type="text"
+                      class="form-control vt-input"
+                      id="codigoPatrimonio"
+                      name="codigoPatrimonio"
+                      placeholder="Ex.: PAT-2026-089"
+                      required
+                    />
+                    <div class="invalid-feedback">Informe o código do patrimônio.</div>
+                  </div>
+
+                  <div class="col-12 col-md-4">
+                    <label for="categoriaPatrimonio" class="form-label vt-label">Categoria / Tipo *</label>
+                    <select class="form-select vt-input" id="categoriaPatrimonio" name="categoriaPatrimonio" required>
+                      <option value="" selected disabled>Selecione...</option>
+                      <option value="Informática">Informática / TI</option>
+                      <option value="Mobiliário">Mobiliário</option>
+                      <option value="Maquinário / Ferramenta">Maquinário / Ferramenta</option>
+                      <option value="Infraestrutura / Rede">Infraestrutura / Rede</option>
+                      <option value="Outro">Outro</option>
+                    </select>
+                    <div class="invalid-feedback">Selecione uma categoria.</div>
+                  </div>
+
+                  <div class="col-12 col-md-4">
+                    <label for="especificacaoTecnica" class="form-label vt-label">Especificação Técnica *</label>
+                    <input
+                      type="text"
+                      class="form-control vt-input"
+                      id="especificacaoTecnica"
+                      name="especificacaoTecnica"
+                      placeholder="Ex.: Dell Latitude 5440, i7, 16GB RAM, 512GB SSD"
+                      required
+                    />
+                    <div class="invalid-feedback">Informe a especificação do item.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="descricaoPatrimonio" class="form-label vt-label">Descrição do Patrimônio *</label>
+                    <textarea
+                      class="form-control vt-input"
+                      id="descricaoPatrimonio"
+                      name="descricaoPatrimonio"
+                      rows="3"
+                      placeholder="Descreva o bem, modelo, número de série, localização física e estado geral..."
+                      required
+                    ></textarea>
+                    <div class="invalid-feedback">Forneça a descrição do patrimônio.</div>
+                  </div>
+                </div>
+              </section>
+
+              <hr class="my-4" />
+
+              <!-- Seção 3: Problemas Identificados e Imagem do Patrimônio -->
+              <section class="mb-4">
+                <h2 class="vt-section-title h5 mb-3">3. Problemas e Imagem do Patrimônio</h2>
+                <div class="row g-3">
+                  <div class="col-12 col-lg-7">
+                    <div class="mb-3">
+                      <label for="statusConservacao" class="form-label vt-label">Condição Atual</label>
+                      <select class="form-select vt-input" id="statusConservacao" name="statusConservacao">
+                        <option value="Sem problemas" selected>Sem problemas (Operacional)</option>
+                        <option value="Problema leve">Problema leve (Atenção / Ajuste)</option>
+                        <option value="Problema crítico">Problema crítico (Inoperante / Manutenção urgente)</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label for="descricaoProblemas" class="form-label vt-label">Descrição dos Problemas</label>
+                      <textarea
+                        class="form-control vt-input"
+                        id="descricaoProblemas"
+                        name="descricaoProblemas"
+                        rows="4"
+                        placeholder="Relate falhas, avarias, ruídos, desgaste, peças faltantes ou observações técnicas..."
+                      ></textarea>
+                      <div class="form-text">
+                        Se houver algum problema registrado, descreva com detalhes para facilitar o atendimento.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-lg-5">
+                    <label for="imagemPatrimonio" class="form-label vt-label">Imagem do Patrimônio</label>
+                    <input
+                      type="file"
+                      class="form-control vt-input mb-2"
+                      id="imagemPatrimonio"
+                      name="imagemPatrimonio"
+                      accept="image/*"
+                    />
+                    <div class="form-text mb-2">Formatos aceitos: JPG, PNG, WEBP (máx. 5 MB).</div>
+
+                    <div id="previewBox" class="vt-preview-box d-flex flex-column align-items-center justify-content-center text-center p-3">
+                      <img
+                        id="imagemPreview"
+                        src=""
+                        alt="Pré-visualização da imagem do patrimônio"
+                        class="vt-preview-img d-none mb-2"
+                      />
+                      <span id="previewPlaceholder" class="vt-placeholder-text small">
+                        Nenhuma imagem selecionada
+                      </span>
+                      <button
+                        type="button"
+                        id="btnRemoverImagem"
+                        class="btn btn-sm btn-outline-secondary mt-2 d-none"
+                      >
+                        Remover imagem
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Botões de Ação -->
+              <div class="d-flex flex-column flex-sm-row justify-content-end gap-2 pt-3 border-top">
+                <button type="reset" id="btnLimpar" class="btn btn-outline-secondary vt-btn-secondary">
+                  Limpar Campos
+                </button>
+                <button type="submit" class="btn vt-btn-primary">
+                  Salvar Registro de Patrimônio
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Resumo do Último Registro Salvo -->
+        <section id="resumoSection" class="card vt-card border-0 mt-4 d-none">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h2 class="vt-heading h5 mb-0">Resumo do Patrimônio Registrado</h2>
+              <span id="resumoDataHora" class="text-muted small"></span>
+            </div>
+            <div id="resumoConteudo" class="row g-3"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bootstrap 5.0.2 JS Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- JS Externo do Projeto -->
+  <script src="js/script.js"></script>
+</body>
+</html>
